@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Input } from '../../../components/Input';
 import { Button } from '../../../components/Button';
 
@@ -13,22 +13,16 @@ const INITIAL_STATE = {
 };
 
 export const StudentForm = ({ initialData, onSubmit, onCancel, isLoading }) => {
-  const [formData, setFormData] = useState(INITIAL_STATE);
+  const [formData, setFormData] = useState({
+    name: initialData?.name || '',
+    email: initialData?.email || '',
+    age: initialData?.age ? String(initialData.age) : '',
+    course: initialData?.course || '',
+    department: initialData?.department || '',
+    year: initialData?.Year || initialData?.year || '1st',
+    cgpa: initialData?.cgpa ? String(initialData.cgpa) : ''
+  });
   const [errors, setErrors] = useState({});
-
-  useEffect(() => {
-    if (initialData) {
-      setFormData({
-        name: initialData.name || '',
-        email: initialData.email || '',
-        age: initialData.age ? String(initialData.age) : '',
-        course: initialData.course || '',
-        department: initialData.department || '',
-        year: initialData.Year || initialData.year || '1st',
-        cgpa: initialData.cgpa ? String(initialData.cgpa) : ''
-      });
-    }
-  }, [initialData]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

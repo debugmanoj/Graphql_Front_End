@@ -4,7 +4,7 @@ import { useMutation } from '@apollo/client/react';
 import { GET_STUDENTS } from '../api/queries';
 import { CREATE_STUDENT, UPDATE_STUDENT, DELETE_STUDENT } from '../api/mutations';
 import { useStudents } from '../hooks/useStudents';
-import { Card, CardHeader, CardBody } from '../../../components/Card';
+import { Card } from '../../../components/Card';
 import { Table } from '../../../components/Table';
 import { Button } from '../../../components/Button';
 import { Loader } from '../../../components/Loader';
@@ -21,8 +21,7 @@ const StudentsPage = () => {
     error,
     handleSearch,
     handleFilterDepartment,
-    handleFilterTopStudents,
-    activeFilter
+    handleFilterTopStudents
   } = useStudents();
   
   const [searchTerm, setSearchTerm] = useState('');
@@ -78,7 +77,7 @@ const StudentsPage = () => {
       handleSearch(searchTerm);
     }, 500);
     return () => clearTimeout(timer);
-  }, [searchTerm]);
+  }, [searchTerm, handleSearch]);
 
   const onDepartmentChange = (e) => {
     const val = e.target.value;
@@ -308,11 +307,14 @@ const StudentsPage = () => {
         onClose={() => !isCreating && setIsAddModalOpen(false)}
         title="Add New Student"
       >
-        <StudentForm 
-          onSubmit={handleCreateSubmit} 
-          onCancel={() => setIsAddModalOpen(false)}
-          isLoading={isCreating}
-        />
+        {isAddModalOpen && (
+          <StudentForm 
+            key="add-form"
+            onSubmit={handleCreateSubmit} 
+            onCancel={() => setIsAddModalOpen(false)}
+            isLoading={isCreating}
+          />
+        )}
       </Modal>
 
       <Modal
@@ -320,12 +322,15 @@ const StudentsPage = () => {
         onClose={() => !isUpdating && setEditingStudent(null)}
         title="Edit Student"
       >
-        <StudentForm 
-          initialData={editingStudent}
-          onSubmit={handleUpdateSubmit} 
-          onCancel={() => setEditingStudent(null)}
-          isLoading={isUpdating}
-        />
+        {editingStudent && (
+          <StudentForm 
+            key={`edit-form-${editingStudent.id}`}
+            initialData={editingStudent}
+            onSubmit={handleUpdateSubmit} 
+            onCancel={() => setEditingStudent(null)}
+            isLoading={isUpdating}
+          />
+        )}
       </Modal>
 
       <Dialog

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Outlet, NavLink } from 'react-router-dom';
-import { Users, GraduationCap, LayoutDashboard, Menu, X, Bell, Search } from 'lucide-react';
+import { Users, GraduationCap, Menu, X, Bell, Search } from 'lucide-react';
 
 const DashboardLayout = () => {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);

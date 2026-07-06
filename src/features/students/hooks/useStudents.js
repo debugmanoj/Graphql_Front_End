@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useQuery, useLazyQuery } from '@apollo/client/react';
 import { 
   GET_STUDENTS, 
@@ -48,9 +48,9 @@ export const useStudents = () => {
   const resetFilters = () => setActiveFilter('all');
 
   // Determine which data to return based on active filter
-  let currentData = [];
-  let currentLoading = false;
-  let currentError = null;
+  let currentData;
+  let currentLoading;
+  let currentError;
 
   switch (activeFilter) {
     case 'search':
