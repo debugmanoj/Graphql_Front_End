@@ -35,27 +35,39 @@ const StudentsPage = () => {
 
   const [createStudent, { loading: isCreating }] = useMutation(CREATE_STUDENT, {
     refetchQueries: [{ query: GET_STUDENTS }],
-    onCompleted: () => {
-      addToast('Student created successfully', 'success');
-      setIsAddModalOpen(false);
+    onCompleted: (data) => {
+      if (data.createStudent.__typename === 'Student') {
+        addToast('Student created successfully', 'success');
+        setIsAddModalOpen(false);
+      } else {
+        addToast(data.createStudent.message || 'An error occurred', 'error');
+      }
     },
     onError: (err) => addToast(err.message, 'error')
   });
 
   const [updateStudent, { loading: isUpdating }] = useMutation(UPDATE_STUDENT, {
     refetchQueries: [{ query: GET_STUDENTS }],
-    onCompleted: () => {
-      addToast('Student updated successfully', 'success');
-      setEditingStudent(null);
+    onCompleted: (data) => {
+      if (data.updateStudent.__typename === 'Student') {
+        addToast('Student updated successfully', 'success');
+        setEditingStudent(null);
+      } else {
+        addToast(data.updateStudent.message || 'An error occurred', 'error');
+      }
     },
     onError: (err) => addToast(err.message, 'error')
   });
 
   const [deleteStudent, { loading: isDeleting }] = useMutation(DELETE_STUDENT, {
     refetchQueries: [{ query: GET_STUDENTS }],
-    onCompleted: () => {
-      addToast('Student deleted successfully', 'success');
-      setDeletingStudentId(null);
+    onCompleted: (data) => {
+      if (data.DeleteStudent.__typename === 'Student') {
+        addToast('Student deleted successfully', 'success');
+        setDeletingStudentId(null);
+      } else {
+        addToast(data.DeleteStudent.message || 'An error occurred', 'error');
+      }
     },
     onError: (err) => addToast(err.message, 'error')
   });
